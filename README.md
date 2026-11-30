@@ -24,9 +24,7 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 
 ## The project in one sentence
 
-_What is your product concept, who is it for, and what's the single bet you're making?_
-
-___
+RouteLogic Velocity is a B2B route-planning concept for small and midsize delivery operators. The single bet: giving dispatchers a reliable way to re-plan disrupted routes will reduce manual re-planning time without hurting on-time delivery. This is a working hypothesis; customer evidence and baselines still need to be collected.
 
 ## How to submit
 
