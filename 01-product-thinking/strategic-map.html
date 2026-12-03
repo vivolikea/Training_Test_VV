@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An evidence-led strategy map for RouteLogic Velocity.">
+  <title>RouteLogic Velocity | Strategic Map</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172941;
+      background: #f2f5f8;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.5; }
+    main { max-width: 1440px; margin: auto; padding: 38px 28px 48px; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: #165c92; }
+
+    .eyebrow, .label {
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow { color: #47728b; margin-bottom: 8px; }
+    h1 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.04em; line-height: 1.1; }
+    .intro { max-width: 850px; margin-top: 12px; color: #526579; font-size: 1.05rem; }
+
+    .hook {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin: 26px 0;
+      padding: 22px 24px;
+      border-radius: 12px;
+      color: #fff;
+      background: #173c55;
+    }
+    .hook .label { color: #a9d8db; margin-bottom: 7px; }
+    .hook p { max-width: 620px; }
+    .hook .context { color: #d7e6ec; }
+
+    .section-heading { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; margin: 30px 0 14px; }
+    .section-heading h2 { font-size: 1.35rem; letter-spacing: -.02em; }
+    .section-heading p { color: #5c6e7d; font-size: .88rem; }
+
+    .pathways {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pathway {
+      display: grid;
+      grid-template-rows: auto 1fr auto 1fr auto 1fr auto 1fr;
+      padding: 14px;
+      border: 1px solid #d5e0e7;
+      border-radius: 14px;
+      background: #fff;
+    }
+    .pathway-title { padding: 4px 5px 12px; font-size: .92rem; color: #34566a; }
+    .card { padding: 16px; border: 1px solid; border-radius: 10px; }
+    .card .label { margin-bottom: 6px; }
+    .card h3 { font-size: 1rem; line-height: 1.3; }
+    .card p:not(.label) { margin-top: 6px; font-size: .88rem; }
+    .business { background: #e7f4ed; border-color: #b6daca; }
+    .business .label { color: #28644a; }
+    .customer { background: #e9f2fb; border-color: #bcd4eb; }
+    .customer .label { color: #245c86; }
+    .process { background: #f1edfa; border-color: #d2c4e7; }
+    .process .label { color: #674a92; }
+    .capability { background: #fdf5e7; border-color: #ead5a9; }
+    .capability .label { color: #80600f; }
+    .arrow { padding: 4px 0; color: #7e94a3; text-align: center; font-size: 1.2rem; line-height: 1; }
+    .map-note { margin-top: 14px; color: #526579; font-size: .88rem; }
+
+    .evidence-grid, .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .evidence-card, .panel {
+      padding: 18px;
+      border: 1px solid #d8e2e8;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .evidence-card h3, .panel h3 { margin-bottom: 7px; font-size: .98rem; }
+    .evidence-card p, .panel p, .panel li { color: #42586a; font-size: .9rem; }
+    .source { margin-top: 10px; font-size: .78rem !important; color: #61798b !important; }
+    .bottom-grid { grid-template-columns: 1fr 1fr; }
+    .panel ul { margin: 8px 0 0; padding-left: 20px; }
+    .panel li + li { margin-top: 7px; }
+    .panel strong { color: #172941; }
+    .notice {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-left: 4px solid #d2aa4b;
+      background: #fff8e9;
+      color: #5b4b28;
+      font-size: .9rem;
+    }
+    footer { margin-top: 22px; color: #5c6e7d; font-size: .85rem; }
+    footer a + a { margin-left: 14px; }
+
+    @media (max-width: 800px) {
+      main { padding: 26px 16px 36px; }
+      .hook, .pathways, .evidence-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 5px; }
+      .pathway { grid-template-rows: auto; }
+    }
+    @media print {
+      body { background: #fff; }
+      main { max-width: none; padding: 0; }
+      .hook, .card, .evidence-card, .panel { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .pathway, .evidence-card, .panel { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">RouteLogic Velocity · Evidence-led product strategy</p>
+      <h1>Strategic map</h1>
+      <p class="intro">Help delivery teams respond to disruption with a dependable shared view, rather than scattered tools and manual coordination.</p>
+    </header>
+
+    <section class="hook" aria-label="Strategic context">
+      <div>
+        <p class="label">The problem hook</p>
+        <p>Protect delivery reliability and operator margins by helping dispatchers re-plan disrupted routes without relying on scattered tools and manual coordination.</p>
+      </div>
+      <div>
+        <p class="label">Who and why</p>
+        <p class="context">The intended segment is small and midsize delivery operators. Dispatchers coordinate changes; drivers execute routes; operations managers care about adoption, reliability, and cost. Segment fit and urgency still need validation.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="map-heading">
+      <div class="section-heading">
+        <h2 id="map-heading">How the strategy creates value</h2>
+        <p>Read each pathway from bottom to top. Arrows represent hypotheses, not proven causation.</p>
+      </div>
+      <div class="pathways">
+        <article class="pathway" aria-labelledby="continuity-heading">
+          <h3 class="pathway-title" id="continuity-heading">01 / Route continuity</h3>
+          <div class="card business">
+            <p class="label">Business outcome</p>
+            <h3>Protect delivery reliability</h3>
+            <p>Reduce interruptions that can put deliveries and customer trust at risk.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">↑</div>
+          <div class="card customer">
+            <p class="label">Driver outcome</p>
+            <h3>Keep working when conditions change</h3>
+            <p>Drivers can access remaining stops after a crash or without connectivity.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">↑</div>
+          <div class="card process">
+            <p class="label">Operational objective</p>
+            <h3>Preserve and recover route state</h3>
+            <p>Prioritize route availability and recovery over additional feature breadth.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">↑</div>
+          <div class="card capability">
+            <p class="label">Enabling capabilities</p>
+            <h3>Reliable route data and offline access</h3>
+            <p>Validate persistence, recovery, and access under weak connectivity and large routes.</p>
+          </div>
+        </article>
+
+        <article class="pathway" aria-labelledby="coordination-heading">
+          <h3 class="pathway-title" id="coordination-heading">02 / Disruption coordination</h3>
+          <div class="card business">
+            <p class="label">Business outcome</p>
+            <h3>Protect operator margins</h3>
+            <p>Reduce avoidable coordination effort while maintaining delivery reliability.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">↑</div>
+          <div class="card customer">
+            <p class="label">Dispatcher and driver outcome</p>
+            <h3>Coordinate from a current view</h3>
+            <p>Dispatchers can review changes and drivers receive current instructions.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">↑</div>
+          <div class="card process">
+            <p class="label">Operational objective</p>
+            <h3>Make route changes reviewable and communicated</h3>
+            <p>Test a workflow showing affected stops and constraints before dispatcher approval.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">↑</div>
+          <div class="card capability">
+            <p class="label">Enabling capabilities</p>
+            <h3>Trusted synchronization</h3>
+            <p>Validate timely assignments and status updates, data freshness, and a reliable notification path.</p>
+          </div>
+        </article>
+
+        <article class="pathway" aria-labelledby="adoption-heading">
+          <h3 class="pathway-title" id="adoption-heading">03 / Frontline usability</h3>
+          <div class="card business">
+            <p class="label">Business outcome</p>
+            <h3>Support adoption and retention</h3>
+            <p>Make the product useful in daily work while preserving valued admin reporting.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">↑</div>
+          <div class="card customer">
+            <p class="label">Driver and dispatcher outcome</p>
+            <h3>Complete and track stops with confidence</h3>
+            <p>Reduce the need to retry, call, or text when recording delivery and proof.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">↑</div>
+          <div class="card process">
+            <p class="label">Operational objective</p>
+            <h3>Make core tasks simple and dependable</h3>
+            <p>Surface frequent actions and give clear proof-of-delivery upload status.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">↑</div>
+          <div class="card capability">
+            <p class="label">Enabling capabilities</p>
+            <h3>Discoverable actions and reliable feedback</h3>
+            <p>Investigate simpler completion flows and visible handling of failed uploads.</p>
+          </div>
+        </article>
+      </div>
+      <p class="map-note"><strong>Connected bet:</strong> Route continuity and current driver status also support safe disruption review. The pathways reinforce each other; their relationship and sequencing need validation.</p>
+    </section>
+
+    <section aria-labelledby="evidence-heading">
+      <div class="section-heading">
+        <h2 id="evidence-heading">Why these objectives</h2>
+        <p>Signals from the supplied interviews and bug reports</p>
+      </div>
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <h3>Routes are not always available</h3>
+          <p>Remaining stops can be lost after a crash; offline routes can be blank. Five of seven focus-group drivers keep a paper manifest as backup.</p>
+          <p class="source">UXR-03, UXR-06, UXR-12 · BUG-2031, BUG-2050</p>
+        </article>
+        <article class="evidence-card">
+          <h3>Dispatch and driver views diverge</h3>
+          <p>Reassignments take 8–15 minutes to propagate; statuses can lag 20–60 minutes. One dispatcher calls WhatsApp the “real system.”</p>
+          <p class="source">UXR-02, UXR-09 · BUG-2044, BUG-2072</p>
+        </article>
+        <article class="evidence-card">
+          <h3>Core work is slow or uncertain</h3>
+          <p>Marking a delivery takes three screens, core actions are buried, and proof-of-delivery photos can fail silently on weak signal.</p>
+          <p class="source">UXR-01, UXR-07, UXR-11 · BUG-2055, BUG-2061, BUG-2079</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="choices-heading">
+      <div class="section-heading">
+        <h2 id="choices-heading">Choices and validation</h2>
+      </div>
+      <div class="bottom-grid">
+        <article class="panel">
+          <h3>Strategic choices</h3>
+          <ul>
+            <li><strong>Prioritize:</strong> Validate route continuity, shared state, and accessible core tasks; test dispatcher-reviewed disruption handling.</li>
+            <li><strong>Defer:</strong> Automated route optimization until constraints, data quality, and dispatcher trust are understood. More executive dashboards are not the current priority.</li>
+            <li><strong>Preserve:</strong> Existing admin reporting, identified as a purchase driver by a regional manager.</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Test the disruption hypothesis</h3>
+          <ul>
+            <li><strong>Primary:</strong> Reduce median manual re-planning time per disruption by 20% versus baseline.</li>
+            <li><strong>Guardrail:</strong> On-time delivery must not decline by more than 2 percentage points versus baseline or control.</li>
+            <li><strong>Decision:</strong> Consider a broader pilot if the primary target and guardrail hold and dispatchers can safely review changes. The proposed four-week pilot requires a baseline, instrumentation, and adequate sample size.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="notice">
+        <strong>What remains uncertain:</strong> The research and bug reports are directional, not a population-wide prevalence estimate. The target segment, disruption frequency, business impact, data freshness, constraints, willingness to pay, and solution effectiveness need validation. Renewal risk and evaluation of an unnamed competitor are signals, not proof of cause or competitive capability.
+      </div>
+    </section>
+
+    <footer>
+      Sources:
+      <a href="problem-hook.md">Problem hook</a>
+      <a href="../02-discovery/ai-synthesis.md">AI synthesis</a>
+      <a href="strategic-map.md">Detailed strategic map</a>
+    </footer>
+  </main>
+</body>
+</html>

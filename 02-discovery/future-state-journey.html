@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteLogic | Driver Future-State Journey</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f6f7; color: #172941; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1280px; margin: auto; padding: 32px 24px; }
+    h1, h2, p { margin: 0; }
+    header { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; min-height: 220px; padding: 32px 38px; border-radius: 20px; background: linear-gradient(120deg, #102d43, #176c72); color: #fff; box-shadow: 0 16px 35px #173c4420; }
+    .eyebrow { color: #92e4cc; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 680px; margin-top: 10px; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -.035em; }
+    .intro { max-width: 610px; margin-top: 14px; color: #deedf0; }
+    .hero-art { width: 100%; max-height: 170px; }
+    .journey-label { margin-top: 28px; color: #587582; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; padding: 0; margin: 12px 0 26px; list-style: none; }
+    .stage { --accent: #237b79; --tint: #e0f3ee; position: relative; padding: 20px; background: #fff; border: 1px solid #dfe9e8; border-radius: 16px; box-shadow: 0 9px 24px #183d4b0d; }
+    .stage:nth-child(2) { --accent: #bf7040; --tint: #fff0e4; }
+    .stage:nth-child(3) { --accent: #675cb0; --tint: #f0edff; }
+    .stage:nth-child(4) { --accent: #4079a3; --tint: #e8f4fc; }
+    .stage:not(:last-child)::after { content: "→"; position: absolute; top: 31px; right: -20px; z-index: 1; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #f2f6f7; color: #64898c; font-weight: 700; }
+    .stage-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .number { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid #dfe9e8; border-radius: 50%; color: #58727c; font-size: .75rem; font-weight: 700; }
+    .icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: var(--tint); color: var(--accent); }
+    .icon svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .stage h2 { margin: 16px 0 14px; font-size: 1.12rem; letter-spacing: -.02em; }
+    dl { margin: 0; }
+    dt { margin-top: 13px; color: var(--accent); font-size: .69rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    dd { margin: 4px 0 0; color: #42586a; font-size: .92rem; }
+    .advantages { padding: 20px 24px; border: 1px solid #cce5db; border-radius: 16px; background: linear-gradient(110deg, #e1f3ea, #f1f8f2); }
+    .advantages h2 { font-size: 1.05rem; }
+    .advantages ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .advantages li { padding-left: 24px; position: relative; color: #345b54; }
+    .advantages li::before { content: "✓"; position: absolute; left: 0; color: #237b68; font-weight: 800; }
+    .note { margin-top: 16px; color: #526579; font-size: .85rem; }
+    @media (max-width: 800px) {
+      header { grid-template-columns: 1fr; padding: 28px; }
+      .hero-art { max-height: 120px; margin-top: 12px; }
+      .timeline, .advantages ul { grid-template-columns: 1fr; }
+      .stage:not(:last-child)::after { content: "↓"; top: auto; bottom: -21px; right: 20px; }
+    }
+    @media print {
+      body { background: white; font-size: 11px; }
+      main { max-width: none; padding: 0; }
+      header { grid-template-columns: 1.4fr 1fr; min-height: 0; padding: 16px 20px; }
+      h1 { font-size: 1.7rem; }
+      .intro { margin-top: 6px; }
+      .hero-art { max-height: 90px; margin: 0; }
+      .journey-label { margin-top: 14px; }
+      .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+      .advantages ul { grid-template-columns: repeat(3, 1fr); }
+      .stage:not(:last-child)::after { content: "→"; top: 22px; right: -13px; bottom: auto; }
+      .stage { padding: 10px; }
+      .icon { width: 35px; height: 35px; border-radius: 10px; }
+      .icon svg { width: 20px; height: 20px; }
+      .stage h2 { margin: 6px 0; }
+      dt { margin-top: 6px; }
+      .advantages { padding: 10px; }
+      header, .stage, .advantages, .icon { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">RouteLogic Velocity · Future state</p>
+        <h1>A dependable route, even after disruption</h1>
+        <p class="intro">Delivery driver · Goal: follow current instructions and complete deliveries without interruption.</p>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 170" fill="none" aria-hidden="true">
+        <path d="M25 133C77 133 65 47 128 47S178 122 236 122 292 37 370 37" stroke="#90d5c9" stroke-width="2" stroke-dasharray="6 8" opacity=".8"/>
+        <circle cx="25" cy="133" r="7" fill="#b9f1dc"/>
+        <circle cx="128" cy="47" r="11" fill="#1c6670" stroke="#b9f1dc" stroke-width="3"/>
+        <circle cx="236" cy="122" r="11" fill="#1c6670" stroke="#b9f1dc" stroke-width="3"/>
+        <circle cx="370" cy="37" r="16" fill="#b9f1dc"/>
+        <path d="m363 37 5 5 9-10" stroke="#155b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M65 20h40M46 30h25M307 137h45M330 147h25" stroke="#b9f1dc" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+      </svg>
+    </header>
+
+    <p class="journey-label">The driver's journey · 4 stages</p>
+    <ol class="timeline" aria-label="Four-stage future-state driver journey">
+      <li class="stage">
+        <div class="stage-top">
+          <span class="number" aria-hidden="true">1</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/><circle cx="12" cy="11" r="1"/></svg></span>
+        </div>
+        <h2>Start the route</h2>
+        <dl>
+          <dt>User action</dt><dd>Open the route → see stops and current instructions in one place.</dd>
+          <dt>Internal state</dt><dd>See a clear route → feel prepared to begin.</dd>
+          <dt>Pain point addressed</dt><dd>Access saved stops → reduce reliance on paper or screenshots.</dd>
+        </dl>
+      </li>
+      <li class="stage">
+        <div class="stage-top">
+          <span class="number" aria-hidden="true">2</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span>
+        </div>
+        <h2>Recover from disruption</h2>
+        <dl>
+          <dt>User action</dt><dd>Reopen the app after a crash → recover remaining stops.</dd>
+          <dt>Internal state</dt><dd>See the route restored → feel reassured.</dd>
+          <dt>Pain point addressed</dt><dd>Recover locally → avoid calling the office to rebuild the route.</dd>
+        </dl>
+      </li>
+      <li class="stage">
+        <div class="stage-top">
+          <span class="number" aria-hidden="true">3</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v11H9l-4 3z"/><path d="M8 9h8M8 12h5"/></svg></span>
+        </div>
+        <h2>Receive an adjustment</h2>
+        <dl>
+          <dt>User action</dt><dd>Review a dispatcher-approved update → see changed stops and instructions.</dd>
+          <dt>Internal state</dt><dd>Recognize the change → feel confident about what comes next.</dd>
+          <dt>Pain point addressed</dt><dd>Receive the update in-app → reduce reliance on calls and messages.</dd>
+        </dl>
+      </li>
+      <li class="stage">
+        <div class="stage-top">
+          <span class="number" aria-hidden="true">4</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10v10H4zM14 10h3l3 3v4h-6z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/><path d="m7 11 2 2 3-3"/></svg></span>
+        </div>
+        <h2>Continue deliveries</h2>
+        <dl>
+          <dt>User action</dt><dd>Follow the updated route and record delivery → keep dispatch informed.</dd>
+          <dt>Internal state</dt><dd>See confirmation → feel confident the work is recorded.</dd>
+          <dt>Pain point addressed</dt><dd>Complete core tasks simply → reduce retries and manual status checks.</dd>
+        </dl>
+      </li>
+    </ol>
+
+    <section class="advantages" aria-labelledby="advantages-heading">
+      <h2 id="advantages-heading">Potential advantages over the manual workaround</h2>
+      <ul>
+        <li>Restore remaining stops → reduce recovery calls and waiting.</li>
+        <li>Share route updates → reduce conflicting instructions across channels.</li>
+        <li>Confirm delivery status → reduce follow-up messages and repeated work.</li>
+      </ul>
+    </section>
+    <p class="note">Proposed future state, not validated functionality. Route recovery, synchronization, confirmation, and their benefits require testing. Evidence: UXR-03, UXR-06, UXR-01, UXR-02; BUG-2031, BUG-2050, BUG-2044, BUG-2061.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteLogic Velocity | Product Roadmap</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #172e3e; background: #f3f6f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.5; }
+    main { max-width: 1440px; margin: auto; padding: 32px 28px 48px; }
+    h1, h2, h3, p { margin: 0; }
+    header { padding: 30px 34px; border-radius: 20px; background: linear-gradient(120deg, #102d42, #176b6a); color: #fff; }
+    .eyebrow, .label { font-size: .73rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow { color: #a7e8d1; }
+    h1 { margin-top: 8px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -.04em; }
+    .lead { max-width: 750px; margin-top: 12px; color: #d7edeb; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .meta span { padding: 5px 10px; border: 1px solid #ffffff3d; border-radius: 999px; font-size: .78rem; color: #e7f6f2; }
+    .anchors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+    .anchor { padding: 16px 18px; border: 1px solid #dce8e4; border-radius: 12px; background: #fff; }
+    .anchor .label { color: #4a7774; margin-bottom: 5px; }
+    .anchor p:not(.label) { font-size: .9rem; }
+    .notice { margin: 14px 0 24px; padding: 14px 16px; border-left: 4px solid #d59a42; border-radius: 4px 10px 10px 4px; background: #fff5e3; color: #624d2e; font-size: .88rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+    .toolbar span { margin-right: 4px; color: #536d74; font-size: .82rem; font-weight: 700; }
+    button { padding: 7px 12px; border: 1px solid #cadbd7; border-radius: 999px; background: #fff; color: #35565a; font: inherit; font-size: .8rem; cursor: pointer; }
+    button[aria-pressed="true"] { border-color: #1b6d68; background: #1b6d68; color: #fff; }
+    button:focus-visible, summary:focus-visible { outline: 3px solid #e8a348; outline-offset: 3px; }
+    .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .lane { min-width: 0; padding: 16px; border: 1px solid #dce7e4; border-radius: 16px; background: #eaf0ee; }
+    .lane-head { padding: 2px 3px 14px; }
+    .lane-head .label { color: #287c72; }
+    .lane:nth-child(2) .label { color: #7c66a6; }
+    .lane:nth-child(3) .label { color: #8b7247; }
+    .lane h2 { margin-top: 4px; font-size: 1.25rem; }
+    .lane-head p:last-child { margin-top: 4px; color: #60757a; font-size: .84rem; }
+    .card { margin-top: 10px; padding: 17px; border: 1px solid #dfeae7; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px #163c3110; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .id { color: #72878a; font-size: .73rem; font-weight: 750; letter-spacing: .08em; }
+    .badge { flex-shrink: 0; padding: 3px 8px; border-radius: 999px; font-size: .69rem; font-weight: 750; }
+    .major { background: #ede8fc; color: #5b408c; }
+    .fill { background: #e4f1fb; color: #285d86; }
+    .sink { background: #faeae4; color: #914c34; }
+    .unscored { background: #e8edeb; color: #546962; }
+    .quick { background: #dff3e8; color: #246746; }
+    .card h3 { margin-top: 10px; font-size: 1rem; line-height: 1.3; }
+    .card p { margin-top: 8px; color: #53686e; font-size: .86rem; }
+    details { margin-top: 12px; color: #52696e; font-size: .82rem; }
+    summary { color: #1f706c; font-weight: 700; cursor: pointer; }
+    details p { margin-top: 8px; }
+    .gate { margin-top: 10px; padding: 14px; border: 1px dashed #b6d0c6; border-radius: 10px; color: #365b51; font-size: .83rem; }
+    .gate strong { display: block; margin-bottom: 4px; color: #23564b; }
+    .cut { margin-top: 26px; }
+    .cut h2 { font-size: 1.35rem; }
+    .cut-intro { margin-top: 3px; color: #60757a; font-size: .88rem; }
+    .cut-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .cut-grid .card { box-shadow: none; }
+    .footnote { margin-top: 20px; color: #60757a; font-size: .82rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 1050px) { .cut-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 800px) {
+      main { padding: 18px 14px 32px; }
+      header { padding: 25px 22px; }
+      .anchors, .board { grid-template-columns: 1fr; }
+      .cut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) { .cut-grid { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: white; font-size: 11px; }
+      main { max-width: none; padding: 0; }
+      header, .card, .anchor { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .toolbar { display: none; }
+      .board, .anchors { grid-template-columns: repeat(3, 1fr); }
+      .cut-grid { grid-template-columns: repeat(5, 1fr); }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">RouteLogic Velocity · Product roadmap</p>
+      <h1>Make the everyday<br>work simpler.</h1>
+      <p class="lead">A focused driver-compliance pilot, followed by a conditional release. Protect the records and dispatch experience while removing frontline friction.</p>
+      <div class="meta"><span>4 engineers</span><span>1 designer</span><span>1 CS lead</span><span>2-week sprints</span><span>Working plan · not a commitment</span></div>
+    </header>
+
+    <section class="anchors" aria-label="Strategic anchors">
+      <div class="anchor"><p class="label">Persona</p><p>Delivery drivers completing stops and proof in real-world conditions.</p></div>
+      <div class="anchor"><p class="label">Pilot outcome</p><p>Reduce median compliance-check time by 50% against a verified baseline.</p></div>
+      <div class="anchor"><p class="label">Guardrails</p><p>Core Dispatch CSAT ≥ 4.0; no decline in record completeness or audit pass rate.</p></div>
+    </section>
+    <p class="notice"><strong>Before the pilot:</strong> confirm driver baseline, task definitions, instrumentation, audit criteria, account availability, and sample adequacy. The 14.6-minute snapshot is coordinator data. Three accounts and 5,000 stops are targets, not proof of statistical power. If prerequisites or capacity are not met, replan rather than silently shorten the pilot.</p>
+
+    <nav class="toolbar" aria-label="Filter roadmap by quadrant" hidden>
+      <span>Filter cards</span>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="quick" aria-pressed="false">Quick Win</button>
+      <button type="button" data-filter="major" aria-pressed="false">Major Project</button>
+      <button type="button" data-filter="fill" aria-pressed="false">Fill-In</button>
+      <button type="button" data-filter="sink" aria-pressed="false">Time Sinker</button>
+      <button type="button" data-filter="unscored" aria-pressed="false">Unscored</button>
+    </nav>
+
+    <div class="board">
+      <section class="lane" aria-labelledby="now">
+        <div class="lane-head"><p class="label">Now · Weeks 1–4</p><h2 id="now">Pilot</h2><p>4 weeks · 3 accounts · two sprints</p></div>
+        <article class="card" data-quadrant="major">
+          <div class="card-top"><span class="id">B1 · PILOT SLICE</span><span class="badge major">Major Project</span></div>
+          <h3>One-Click Compliance Checklist</h3>
+          <p>Test the smallest safe driver stop-completion and proof flow; it directly targets the primary metric.</p>
+          <details><summary>Scope and score</summary><p>Value 5 / Effort 4. Prefill only validated data; retain required fields, proof, confirmation, and an auditable record. The full feature may exceed pilot capacity.</p></details>
+        </article>
+        <div class="gate"><strong>Readiness &amp; pilot</strong>Validate baseline and guardrails before launch. CS recruits and supports three accounts; designer tests the flow; engineering instruments and monitors it. Target 5,000 completed stops.</div>
+      </section>
+
+      <section class="lane" aria-labelledby="next">
+        <div class="lane-head"><p class="label">Next · Weeks 5–8</p><h2 id="next">GA release</h2><p>Conditional on pilot and operational readiness</p></div>
+        <article class="card" data-quadrant="major">
+          <div class="card-top"><span class="id">B1 · CONTINUATION</span><span class="badge major">Major Project</span></div>
+          <h3>Harden the compliance flow</h3>
+          <p>Address pilot findings and prepare the validated driver flow for release without weakening compliance.</p>
+          <details><summary>Scope and score</summary><p>Value 5 / Effort 4. Continue B1 only if the pilot supports it; confirm reliability, support, auditability, and rollout readiness.</p></details>
+        </article>
+        <article class="card" data-quadrant="fill">
+          <div class="card-top"><span class="id">B5</span><span class="badge fill">Fill-In</span></div>
+          <h3>Step Progress Indicator</h3>
+          <p>Add only if pilot evidence shows drivers need orientation; it does not remove completion steps.</p>
+          <details><summary>Scope and score</summary><p>Value 2 / Effort 1. Do not trade away core flow or guardrail work to ship this.</p></details>
+        </article>
+        <div class="gate"><strong>Release gate</strong>Proceed only if median check time falls ≥ 50%, guardrails hold, and safe use and operational readiness are demonstrated. Otherwise revise, extend, or stop; weeks 5–8 are not an automatic launch.</div>
+      </section>
+
+      <section class="lane" aria-labelledby="later">
+        <div class="lane-head"><p class="label">Later · Backlog</p><h2 id="later">Reassess</h2><p>Not committed · revisit with evidence</p></div>
+        <article class="card" data-quadrant="sink">
+          <div class="card-top"><span class="id">B6</span><span class="badge sink">Time Sinker</span></div>
+          <h3>Driver Alert Notifications</h3>
+          <p>Route alerts support coordination, but do not directly shorten compliance checks.</p>
+          <details><summary>Scope and score</summary><p>Value 2 / Effort 3. Investigate delivery reliability before relying on notifications.</p></details>
+        </article>
+        <article class="card" data-quadrant="sink">
+          <div class="card-top"><span class="id">B3</span><span class="badge sink">Time Sinker</span></div>
+          <h3>Shift Handoff Wizard</h3>
+          <p>Handoff savings do not directly resolve the driver's stop-completion friction.</p>
+          <details><summary>Scope and score</summary><p>Value 2 / Effort 3. Reassess after validating driver compliance outcomes.</p></details>
+        </article>
+        <article class="card" data-quadrant="sink">
+          <div class="card-top"><span class="id">B9</span><span class="badge sink">Time Sinker</span></div>
+          <h3>Compliance Audit Trail Export</h3>
+          <p>Export supports audits, but is not a substitute for complete, auditable records in the pilot.</p>
+          <details><summary>Scope and score</summary><p>Value 2 / Effort 3. If an export is legally required, reassess priority and capacity with Legal.</p></details>
+        </article>
+        <article class="card" data-quadrant="unscored">
+          <div class="card-top"><span class="id">EXISTING PRD</span><span class="badge unscored">Unscored</span></div>
+          <h3>Disruption Review</h3>
+          <p>The existing dispatcher concept needs separate validation and prioritization against the driver pilot.</p>
+          <details><summary>Existing dependencies</summary><p>Current route data, constraints, dispatcher approval, decision records, and a validated driver-notification path; never silently apply changes.</p></details>
+        </article>
+      </section>
+    </div>
+
+    <section class="cut" aria-labelledby="cut">
+      <h2 id="cut">Cut list</h2>
+      <p class="cut-intro">Excluded from this initiative for now; revisit only if evidence or obligations change.</p>
+      <div class="cut-grid">
+        <article class="card" data-quadrant="sink"><div class="card-top"><span class="id">B2</span><span class="badge sink">Time Sinker</span></div><h3>Smart Daily Report Auto-Fill</h3><p>AI reporting adds complexity without resolving stop-completion friction.</p><details><summary>Score</summary><p>Value 2 / Effort 5.</p></details></article>
+        <article class="card" data-quadrant="sink"><div class="card-top"><span class="id">B4</span><span class="badge sink">Time Sinker</span></div><h3>Mobile-First Coordinator Dashboard</h3><p>A coordinator dashboard does not solve the driver's three-screen task.</p><details><summary>Score</summary><p>Value 1 / Effort 4.</p></details></article>
+        <article class="card" data-quadrant="sink"><div class="card-top"><span class="id">B7</span><span class="badge sink">Time Sinker</span></div><h3>Contextual AI ETA Display</h3><p>Predictive ETAs do not shorten compliance completion.</p><details><summary>Score</summary><p>Value 1 / Effort 4.</p></details></article>
+        <article class="card" data-quadrant="sink"><div class="card-top"><span class="id">B8</span><span class="badge sink">Time Sinker</span></div><h3>Fleet Analytics Manager View</h3><p>More executive reporting does not reduce frontline compliance effort.</p><details><summary>Score</summary><p>Value 1 / Effort 4. Preserve existing reporting.</p></details></article>
+        <article class="card" data-quadrant="sink"><div class="card-top"><span class="id">B10</span><span class="badge sink">Time Sinker</span></div><h3>In-App Coordinator Training</h3><p>Coordinator onboarding does not remove the driver's daily friction.</p><details><summary>Score</summary><p>Value 1 / Effort 3.</p></details></article>
+      </div>
+    </section>
+    <p class="footnote">Quadrants use value 4–5 as high and effort 1–2 as low. Scores are directional estimates, not engineering commitments. No feature in the assessed list is a clear Quick Win. The existing dispatcher roadmap and this driver-focused proposal require reconciliation.</p>
+  </main>
+  <script>
+    const toolbar = document.querySelector('.toolbar');
+    const buttons = toolbar.querySelectorAll('button[data-filter]');
+    const cards = document.querySelectorAll('[data-quadrant]');
+    toolbar.hidden = false;
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.quadrant !== filter; });
+      });
+    });
+  </script>
+</body>
+</html>
